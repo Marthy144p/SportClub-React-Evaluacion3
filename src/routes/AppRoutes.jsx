@@ -5,46 +5,41 @@ import Login from "../pages/Login";
 import Register from "../pages/Register";
 import Unauthorized from "../pages/Unauthorized";
 
-// USER
 import UserDashboard from "../pages/user/UserDashboard";
 import ProfilePage from "../pages/user/ProfilePage";
 import ClassesPage from "../pages/user/ClassesPage";
 import ReservationsPage from "../pages/user/ReservationsPage";
 
-// COACH
 import CoachDashboard from "../pages/coach/CoachDashboard";
-import CoachStudentsPage from "../pages/coach/CoachStudentsPage";
 import CoachSchedulePage from "../pages/coach/CoachSchedulePage";
 import CoachClassesPage from "../pages/coach/CoachClassesPage";
 import CoachProfilePage from "../pages/coach/CoachProfilePage";
+import CoachRoomsPage from "../pages/coach/CoachRoomsPage";
 
-// ADMIN
 import AdminDashboard from "../pages/admin/AdminDashboard";
 import AdminProfilePage from "../pages/admin/AdminProfilePage";
-import SportsPage from "../pages/admin/SportsPage";
 import UsersPage from "../pages/admin/UsersPage";
+import SportsPage from "../pages/admin/SportsPage";
+import RoomsPage from "../pages/admin/RoomsPage";
+import SportRoomsPage from "../pages/admin/SportRoomsPage";
+import ClassSchedulesPage from "../pages/admin/ClassSchedulesPage";
 
-// LAYOUTS
 import UserLayout from "../layouts/UserLayout";
 import CoachLayout from "../layouts/CoachLayout";
 import AdminLayout from "../layouts/AdminLayout";
 
-// ROUTES
 import ProtectedRoute from "./ProtectedRoute";
 import RoleRoute from "./RoleRoute";
 
 function AppRoutes() {
   return (
     <BrowserRouter>
-
       <Routes>
-
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/unauthorized" element={<Unauthorized />} />
 
-        {/* USER */}
         <Route
           path="/user"
           element={
@@ -59,7 +54,6 @@ function AppRoutes() {
           <Route path="reservations" element={<ReservationsPage />} />
         </Route>
 
-        {/* COACH */}
         <Route
           path="/coach"
           element={
@@ -69,13 +63,12 @@ function AppRoutes() {
           }
         >
           <Route path="dashboard" element={<CoachDashboard />} />
-          <Route path="students" element={<CoachStudentsPage />} />
-          <Route path="schedule" element={<CoachSchedulePage />} />
           <Route path="classes" element={<CoachClassesPage />} />
+          <Route path="schedule" element={<CoachSchedulePage />} />
+          <Route path="rooms" element={<CoachRoomsPage />} />
           <Route path="profile" element={<CoachProfilePage />} />
         </Route>
 
-        {/* ADMIN */}
         <Route
           path="/admin"
           element={
@@ -88,6 +81,9 @@ function AppRoutes() {
           <Route path="profile" element={<AdminProfilePage />} />
           <Route path="users" element={<UsersPage />} />
           <Route path="sports" element={<SportsPage />} />
+          <Route path="rooms" element={<RoomsPage />} />
+          <Route path="sport-rooms" element={<SportRoomsPage />} />
+          <Route path="class-schedules" element={<ClassSchedulesPage />} />
         </Route>
 
         <Route
@@ -98,9 +94,7 @@ function AppRoutes() {
             </ProtectedRoute>
           }
         />
-
       </Routes>
-
     </BrowserRouter>
   );
 }

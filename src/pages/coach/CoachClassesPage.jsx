@@ -1,53 +1,90 @@
-function CoachClassesPage() {
+import { useEffect, useState } from "react";
+import { Spinner, Table } from "react-bootstrap";
+import Swal from "sweetalert2";
 
-  const classes = [
-    {
-      id: 1,
-      name: "CrossFit",
-      students: 18,
-      duration: 60,
-    },
-    {
-      id: 2,
-      name: "Spinning",
-      students: 14,
-      duration: 50,
-    },
-  ];
+import { getCoachClasses } from "../../services/coachService";
+
+function CoachClassesPage() {
+  const [classes, setClasses] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  async function loadClasses() {
+    try {
+      setLoading(true);
+
+      const response = await getCoachClasses();
+
+      setClasses(response.data || []);
+    } catch (error) {
+      Swal.fire("Error", error.message, "error");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    loadClasses();
+  }, []);
+
+  function getSport(item) {
+    return (
+      item.sport?.name ||
+      item.Sport?.name ||
+      item.sport_name ||
+      "-"
+    );
+  }
+
+  function getRoom(item) {
+    return (
+      item.room?.name ||
+      item.Room?.name ||
+      item.room_name ||
+      "-"
+    );
+  }
 
   return (
     <div>
+      <h2 className="mb-4">Mis clases</h2>
 
-      <div className="p-4 rounded bg-success text-white mb-4">
-        <h1>Clases asignadas</h1>
-      </div>
+      {loading ? (
+        <div className="text-center mt-5">
+          <Spinner animation="border" />
+        </div>
+      ) : (
+        <Table bordered hover responsive striped>
+          <thead>
+            <tr>
+              <th>Deporte</th>
+              <th>Sala</th>
+              <th>Día</th>
+              <th>Inicio</th>
+              <th>Término</th>
+            </tr>
+          </thead>
 
-      <div className="row">
+          <tbody>
+            {classes.map((item) => (
+              <tr key={item.id}>
+                <td>{getSport(item)}</td>
+                <td>{getRoom(item)}</td>
+                <td>{item.day_name || item.day_of_week}</td>
+                <td>{item.start_time}</td>
+                <td>{item.end_time}</td>
+              </tr>
+            ))}
 
-        {classes.map(item => (
-
-          <div className="col-md-6 mb-4" key={item.id}>
-
-            <div className="card shadow-sm">
-
-              <div className="card-body">
-
-                <h4>{item.name}</h4>
-
-                <p>Alumnos: {item.students}</p>
-
-                <p>Duración: {item.duration} minutos</p>
-
-              </div>
-
-            </div>
-
-          </div>
-
-        ))}
-
-      </div>
-
+            {classes.length === 0 && (
+              <tr>
+                <td colSpan="5" className="text-center">
+                  No tienes clases asignadas.
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </Table>
+      )}
     </div>
   );
 }

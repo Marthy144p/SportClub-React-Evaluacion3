@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:3000/api/sport";
+const API_URL = "http://localhost:3000/api/sports";
 
 function getAuthHeaders() {
   const token = localStorage.getItem("token");
@@ -70,18 +70,13 @@ export async function deleteSport(id) {
   return data;
 }
 
-export async function changeSportStatus(id, status) {
-  const response = await fetch(`${API_URL}/${id}/status`, {
-    method: "PATCH",
-    headers: getAuthHeaders(),
-    body: JSON.stringify({ status }),
-  });
+export async function changeSportStatus(id, status, sport) {
+  const payload = {
+    name: sport.name,
+    objective: sport.objective,
+    duration: sport.duration,
+    status,
+  };
 
-  const data = await response.json();
-
-  if (!response.ok) {
-    throw new Error(data.message || "Error al cambiar estado");
-  }
-
-  return data;
+  return updateSport(id, payload);
 }
